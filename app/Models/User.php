@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Casts\TimezoneCast;
 use App\Contracts\HasDeletableFiles;
 use App\Observers\FileCleanupObserver;
+use App\Observers\UserObserver;
 use Carbon\CarbonImmutable;
 use Database\Factories\UserFactory;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
@@ -64,7 +65,7 @@ use Laravel\Sanctum\HasApiTokens;
     'app_authentication_secret',
 ])]
 #[Table(name: 'sys_users')]
-#[ObservedBy([FileCleanupObserver::class])]
+#[ObservedBy([UserObserver::class, FileCleanupObserver::class])]
 final class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, HasAvatar, HasDeletableFiles, HasLocalePreference, HasName
 {
     use HasApiTokens;
@@ -81,7 +82,6 @@ final class User extends Authenticatable implements FilamentUser, HasAppAuthenti
      * @var array<string, string|bool>
      */
     protected $attributes = [
-        'locale' => 'en',
         'is_active' => true,
         'is_verified' => false,
         'is_admin' => false,
@@ -231,12 +231,5 @@ final class User extends Authenticatable implements FilamentUser, HasAppAuthenti
     public function getFileDisk(): string
     {
         return 'public';
-    }
-
-    protected static function booted(): void
-    {
-        self::creating(function (User $user): void {
-            $user->locale = app()->getLocale();
-        });
     }
 }

@@ -87,6 +87,7 @@ test('handleCallback creates a new user and provider link', function (): void {
     expect($user->first_name)->toBe('John')
         ->and($user->last_name)->toBe('Doe')
         ->and($user->email)->toBe('john@example.com')
+        ->and($user->locale)->toBe('de')
         ->and($user->is_verified)->toBeTrue();
 
     $this->assertDatabaseHas('sys_user_providers', [
