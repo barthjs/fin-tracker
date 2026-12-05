@@ -7,7 +7,7 @@
         "dev": "vite",
         "lint": "prettier --write resources/ vite.config.ts",
         "test:lint": "prettier --check resources/ vite.config.ts",
-        "test:types": "tsc && tsc -p tsconfig.worker.json"
+        "test:types": "tsc && tsc -p tsconfig.node.json && tsc -p tsconfig.worker.json"
     },
     "dependencies": {
         "@fontsource/poppins": "^5.3.0",
@@ -15,12 +15,13 @@
         "@tailwindcss/vite": "^4.3.5",
         "laravel-vite-plugin": "^3.2",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.3.8"
+        "vite": "^8.4.1"
     },
     "devDependencies": {
         "@prettier/plugin-php": "^0.25.0",
+        "@types/node": "^24.19.4",
         "npm-check-updates": "^23.1.1",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.2",
         "prettier-plugin-blade": "^3.3.3",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "typescript": "^7.0.2"

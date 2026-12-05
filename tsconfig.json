@@ -26,6 +26,6 @@
             "@/*": ["./resources/js/*"]
         }
     },
-    "include": ["resources/js/**/*.ts", "vite.config.ts"],
-    "exclude": ["resources/js/pwa/serviceWorker.ts"]
+    "include": ["resources/js/**/*.ts"],
+    "exclude": ["resources/js/pwa/plugin.ts", "resources/js/pwa/serviceWorker.ts"]
 }

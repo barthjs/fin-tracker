@@ -18,4 +18,7 @@ return [
 
     'prefix' => 'fin-tracker-cache-',
 
+    // No PHP objects are unserialized from the cache, so a leaked APP_KEY cannot start a gadget chain
+    'serializable_classes' => false,
+
 ];

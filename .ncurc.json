@@ -1,0 +1,4 @@
+{
+    "cooldown": 1,
+    "reject": ["@prettier/plugin-php", "@types/node"]
+}

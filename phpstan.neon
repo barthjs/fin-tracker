@@ -2,6 +2,8 @@ includes:
     - vendor/larastan/larastan/extension.neon
     - vendor/nesbot/carbon/extension.neon
     - vendor/pestphp/pest-plugin-phpstan/extension.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
 
 parameters:
     paths:
@@ -13,10 +15,14 @@ parameters:
 
     level: max
 
+    tmpDir: tmp/phpstan
+
+    # The rule treats the methods Laravel forwards through __call to builders and views as static
+    strictRules:
+        dynamicCallOnStaticMethod: false
+
     reportUnmatchedIgnoredErrors: false
 
     ignoreErrors:
         - '#Cannot access property .* on App\\Models\\User\|null#'
         - '#Cannot call method .* on App\\Models\\User\|null#'
-
-    tmpDir: /tmp/phpstan

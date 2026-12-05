@@ -42,7 +42,7 @@ After that, open a shell inside the container and run the composer setup script:
 
 ```shell
 docker exec -u application -it fin-tracker zsh
-composer setup-dev
+composer setup:dev
 ```
 
 Customize the environment via [.env.development](.env.development).
@@ -135,7 +135,7 @@ Filament and Livewire asset publishing are handled by the setup script and after
 manually:
 
 ```shell
-composer publish-assets
+composer publish:assets
 ```
 
 After making changes to assets in the [resources](resources) directory, rebuild with:
