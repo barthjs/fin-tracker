@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Collection;
  * - SELL trades decrease position (negative quantity)
  * - Market value is calculated as 'sum(quantity * current security price)'
  */
-final class RecalculatePortfolioMarketValue
+final readonly class RecalculatePortfolioMarketValue
 {
     public function __invoke(string $portfolioId): void
     {

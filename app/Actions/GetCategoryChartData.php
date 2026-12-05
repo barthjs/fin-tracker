@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Date;
  * Build the chart data (labels, series, colors) for all active categories
  * of a given transaction type, based on the current month's statistics.
  */
-final class GetCategoryChartData
+final readonly class GetCategoryChartData
 {
     /**
      * @return array{labels: list<string>, series: list<float>, colors: list<string|null>}

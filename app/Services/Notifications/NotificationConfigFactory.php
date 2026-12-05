@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Services\Notifications;
 
+use App\Data\Notifications\DatabaseConfig;
+use App\Data\Notifications\EmailConfig;
+use App\Data\Notifications\GenericWebhookConfig;
+use App\Data\Notifications\NotificationConfig;
 use App\Enums\NotificationProviderType;
-use App\Services\Notifications\Configs\DatabaseConfig;
-use App\Services\Notifications\Configs\EmailConfig;
-use App\Services\Notifications\Configs\GenericWebhookConfig;
-use App\Services\Notifications\Configs\NotificationConfig;
 
 final readonly class NotificationConfigFactory
 {

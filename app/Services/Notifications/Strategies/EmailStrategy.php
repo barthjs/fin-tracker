@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Services\Notifications\Strategies;
 
 use App\Data\NotificationPayload;
+use App\Data\Notifications\EmailConfig;
 use App\Mail\NotificationMail;
 use App\Models\NotificationTarget;
-use App\Services\Notifications\Configs\EmailConfig;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;

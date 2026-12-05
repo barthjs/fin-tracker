@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Services\Notifications\Strategies;
 
 use App\Data\NotificationPayload;
+use App\Data\Notifications\GenericWebhookConfig;
 use App\Models\NotificationTarget;
-use App\Services\Notifications\Configs\GenericWebhookConfig;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;

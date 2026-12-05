@@ -45,7 +45,7 @@ final class SubscriptionReminderNotification extends Notification implements Has
             $this->subscription->account->currency->value
         );
 
-        return new NotificationPayload(
+        return NotificationPayload::make(
             title: __('subscription.notifications.reminder_title', ['name' => $this->subscription->name]),
             body: __('subscription.notifications.reminder_body', [
                 'name' => $this->subscription->name,

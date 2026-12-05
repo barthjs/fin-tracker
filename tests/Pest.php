@@ -16,7 +16,7 @@ use Tests\TestCase;
 use function Pest\Laravel\actingAs;
 
 pest()->extend(TestCase::class)
-    ->use(RefreshDatabase::class, WithCachedConfig::class, WithCachedRoutes::class)
+    ->use(WithCachedConfig::class, WithCachedRoutes::class)
     ->beforeEach(function (): void {
         Http::preventStrayRequests();
         Process::preventStrayProcesses();
@@ -28,6 +28,9 @@ pest()->extend(TestCase::class)
         $this->freezeTime();
     })
     ->in('Feature', 'Unit');
+
+// Only the feature tests work with the database
+pest()->use(RefreshDatabase::class)->in('Feature');
 
 /**
  * @param  array<int, string>  $abilities

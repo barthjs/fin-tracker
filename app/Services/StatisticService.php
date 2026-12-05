@@ -11,7 +11,7 @@ use App\Models\Transaction;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 
-final class StatisticService
+final readonly class StatisticService
 {
     /**
      * Updates the category statistics for a specific month based on the user's timezone.

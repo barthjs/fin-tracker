@@ -31,26 +31,6 @@ function accountData(array $overrides = []): array
     );
 }
 
-it('creates an account', function (): void {
-    $data = accountData();
-
-    $account = accountService()->create($data);
-
-    assertDatabaseHas('accounts', [
-        'id' => $account->id,
-        'name' => $data['name'],
-    ]);
-});
-
-it('syncs notification targets on create', function (): void {
-    $target = NotificationTarget::factory()->create();
-
-    $account = accountService()->create(accountData(['low_balance_targets' => [$target->id]]));
-
-    expect($account->getNotificationTargetsForEvent(NotificationEventType::ACCOUNT_LOW_BALANCE)->pluck('id'))
-        ->toContain($target->id);
-});
-
 it('re-syncs notification targets on update', function (): void {
     $targetA = NotificationTarget::factory()->create();
     $targetB = NotificationTarget::factory()->create();

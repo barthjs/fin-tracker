@@ -53,7 +53,7 @@ final class AccountLowBalanceNotification extends Notification implements HasDyn
         $balance = Number::currency($this->account->balance, $currency);
         $threshold = Number::currency($this->account->low_balance_threshold, $currency);
 
-        return new NotificationPayload(
+        return NotificationPayload::make(
             title: __('account.notifications.low_balance_title', ['name' => $this->account->name]),
             body: __('account.notifications.low_balance_body', [
                 'name' => $this->account->name,

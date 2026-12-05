@@ -63,7 +63,7 @@ final class BudgetAlertNotification extends Notification implements HasDynamicNo
         $budgeted = Number::currency($this->usage->budgeted, $currency);
         $percentage = (int) round($this->usage->percentage);
 
-        return new NotificationPayload(
+        return NotificationPayload::make(
             title: __('budget.notifications.'.$this->alert->value.'_title', ['category' => $category]),
             body: __('budget.notifications.'.$this->alert->value.'_body', [
                 'category' => $category,

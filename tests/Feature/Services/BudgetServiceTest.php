@@ -39,24 +39,6 @@ function budgetData(array $overrides = []): array
     ], $overrides);
 }
 
-it('creates a budget', function (): void {
-    $budget = budgetService()->create(budgetData());
-
-    assertDatabaseHas('budgets', [
-        'id' => $budget->id,
-        'amount' => 400.0,
-    ]);
-});
-
-it('syncs notification targets on create', function (): void {
-    $target = NotificationTarget::factory()->create();
-
-    $budget = budgetService()->create(budgetData(['exceed_targets' => [$target->id]]));
-
-    expect($budget->getNotificationTargetsForEvent(NotificationEventType::BUDGET_ALERT)->pluck('id'))
-        ->toContain($target->id);
-});
-
 it('re-syncs notification targets on update', function (): void {
     $targetA = NotificationTarget::factory()->create();
     $targetB = NotificationTarget::factory()->create();

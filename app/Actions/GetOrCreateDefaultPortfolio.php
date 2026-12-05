@@ -15,7 +15,7 @@ use App\Models\User;
  * user. If no such portfolio exists, a new one is created with that name
  * and a randomly generated color.
  */
-final class GetOrCreateDefaultPortfolio
+final readonly class GetOrCreateDefaultPortfolio
 {
     public function __invoke(?User $user = null): Portfolio
     {

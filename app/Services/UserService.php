@@ -7,7 +7,7 @@ namespace App\Services;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
-final class UserService
+final readonly class UserService
 {
     public function delete(User $user): void
     {

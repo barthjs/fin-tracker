@@ -13,7 +13,7 @@ use App\Models\Trade;
  *
  * The quantity is the difference between all bought and sold quantities.
  */
-final class RecalculateSecurityQuantity
+final readonly class RecalculateSecurityQuantity
 {
     public function __invoke(string $securityId): void
     {

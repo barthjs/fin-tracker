@@ -14,7 +14,7 @@ use App\Models\User;
  * user. If no such security exists, a new one is created with that name
  * and a randomly generated color.
  */
-final class GetOrCreateDefaultSecurity
+final readonly class GetOrCreateDefaultSecurity
 {
     public function __invoke(?User $user = null): Security
     {

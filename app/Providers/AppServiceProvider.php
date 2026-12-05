@@ -43,9 +43,6 @@ final class AppServiceProvider extends ServiceProvider
 {
     use HasResourceActions;
 
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         $this->app->bind(BaseImportCsv::class, ImportCsvWithLocale::class);
@@ -53,14 +50,52 @@ final class AppServiceProvider extends ServiceProvider
         $this->app->bind(CompleteExport::class, CompleteExportWithLocale::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureModels();
+        $this->configureApi();
+        $this->configureAuth();
         $this->configureFilament();
+    }
 
+    private function configureDefaults(): void
+    {
+        Date::use(CarbonImmutable::class);
+
+        DB::prohibitDestructiveCommands(app()->isProduction());
+
+        Model::shouldBeStrict();
+
+        // @codeCoverageIgnoreStart
+        Password::defaults(fn (): ?Password => app()->isProduction() ? Password::min(12) : null);
+        // @codeCoverageIgnoreEnd
+    }
+
+    private function configureModels(): void
+    {
+        Model::unguard();
+
+        Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
+    }
+
+    private function configureApi(): void
+    {
+        // Scramble only calls the transformers while it generates the documentation
+        // @codeCoverageIgnoreStart
+        Scramble::configure()
+            ->preferPatchMethod()
+            ->withDocumentTransformers(function (OpenApi $openApi): void {
+                /** @var SecurityScheme $scheme */
+                $scheme = SecurityScheme::http('bearer');
+
+                $openApi->secure($scheme);
+            });
+        // @codeCoverageIgnoreEnd
+    }
+
+    private function configureAuth(): void
+    {
         Event::listen(function (SocialiteWasCalled $event): void {
             $oidcService = $this->app->make(OidcService::class);
 
@@ -81,34 +116,6 @@ final class AppServiceProvider extends ServiceProvider
                 }
             }
         });
-    }
-
-    private function configureDefaults(): void
-    {
-        DB::prohibitDestructiveCommands(app()->isProduction());
-
-        Date::use(CarbonImmutable::class);
-
-        Model::shouldBeStrict();
-
-        Model::unguard();
-
-        Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
-
-        Vite::useAggressivePrefetching();
-
-        // @codeCoverageIgnoreStart
-        Password::defaults(fn (): ?Password => app()->isProduction() ? Password::min(12) : null);
-
-        Scramble::configure()
-            ->preferPatchMethod()
-            ->withDocumentTransformers(function (OpenApi $openApi): void {
-                /** @var SecurityScheme $scheme */
-                $scheme = SecurityScheme::http('bearer');
-
-                $openApi->secure($scheme);
-            });
-        // @codeCoverageIgnoreEnd
     }
 
     private function configureFilament(): void

@@ -17,7 +17,7 @@ use Carbon\CarbonImmutable;
  * Periods are counted from the budget's start date in the user's timezone.
  * An ended budget reports its final period, which is cut off at the end date.
  */
-final class CalculateBudgetUsage
+final readonly class CalculateBudgetUsage
 {
     /**
      * Returns budgeted amount, spending, remainder and percentage for the current period.
@@ -41,7 +41,7 @@ final class CalculateBudgetUsage
         $remaining = $budgeted - $spent;
         $percentage = $budgeted > 0.0 ? ($spent / $budgeted) * 100.0 : 0.0;
 
-        return new BudgetUsage(
+        return BudgetUsage::make(
             periodStart: $periodStart,
             periodEnd: $periodEnd,
             budgeted: $budgeted,

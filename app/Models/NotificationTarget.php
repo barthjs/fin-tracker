@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Data\Notifications\NotificationConfig;
 use App\Enums\NotificationProviderType;
 use App\Models\Scopes\UserScope;
 use App\Observers\NotificationTargetObserver;
-use App\Services\Notifications\Configs\NotificationConfig;
 use App\Services\Notifications\NotificationConfigFactory;
 use Carbon\CarbonImmutable;
 use Database\Factories\NotificationTargetFactory;

@@ -177,7 +177,7 @@ final class NotificationTargetResource extends Resource
                     ->requiresConfirmation()
                     ->action(function (NotificationTarget $record, NotificationStrategyFactory $factory): void {
                         try {
-                            $payload = new NotificationPayload(
+                            $payload = NotificationPayload::make(
                                 title: __('notification_target.test_payload.title'),
                                 body: __('notification_target.test_payload.body'),
                                 metadata: [

@@ -271,7 +271,7 @@ it('lists only the expenses of the current period in the transactions relation m
 it('colors the progress bar by the warning threshold and the budget limit', function (?int $warningThreshold, float $percentage, string $color): void {
     $budget = makeBudget(['warning_threshold' => $warningThreshold]);
 
-    $usage = new BudgetUsage(
+    $usage = BudgetUsage::make(
         periodStart: today()->startOfMonth(),
         periodEnd: today()->startOfMonth()->addMonth(),
         budgeted: 100.0,

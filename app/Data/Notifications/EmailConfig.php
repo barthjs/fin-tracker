@@ -2,27 +2,36 @@
 
 declare(strict_types=1);
 
-namespace App\Services\Notifications\Configs;
+namespace App\Data\Notifications;
 
+use Override;
+
+/**
+ * Settings of a target that sends notifications by mail, an empty address sends nothing.
+ */
 final readonly class EmailConfig implements NotificationConfig
 {
-    public function __construct(
+    private function __construct(
         public string $email,
     ) {}
 
     /**
-     * @param  array<string, mixed>  $data
+     * Creates the settings for the given address.
      */
+    public static function make(string $email): self
+    {
+        return new self($email);
+    }
+
+    #[Override]
     public static function fromArray(array $data): self
     {
-        return new self(
+        return self::make(
             email: isset($data['email']) && is_string($data['email']) ? $data['email'] : '',
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    #[Override]
     public function toArray(): array
     {
         return [

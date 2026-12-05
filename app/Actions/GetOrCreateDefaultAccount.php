@@ -15,7 +15,7 @@ use App\Models\User;
  * user. If no such account exists, a new one is created with that name
  * and a randomly generated color.
  */
-final class GetOrCreateDefaultAccount
+final readonly class GetOrCreateDefaultAccount
 {
     public function __invoke(?User $user = null): Account
     {

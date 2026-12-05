@@ -14,7 +14,7 @@ use App\Models\User;
  * user. If no such category exists, a new one is created with that name
  * and a randomly generated color.
  */
-final class GetOrCreateDefaultCategory
+final readonly class GetOrCreateDefaultCategory
 {
     public function __invoke(?User $user = null): Category
     {
