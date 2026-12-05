@@ -41,9 +41,9 @@ final readonly class GenericWebhookStrategy implements NotificationSenderStrateg
             $client->withoutVerifying();
         }
 
-        $secret = $config->secret ?: config()->string('app.webhook_secret');
+        $secret = $config->secret !== null && $config->secret !== '' ? $config->secret : config()->string('app.webhook_secret');
 
-        if (! empty($secret)) {
+        if ($secret !== '') {
             $signature = hash_hmac(algo: 'sha256', data: $bodyContent, key: $secret);
             $client->withHeaders([
                 'X-Signature-256' => 'sha256='.$signature,

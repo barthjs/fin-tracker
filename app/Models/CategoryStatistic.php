@@ -50,7 +50,7 @@ final class CategoryStatistic extends Model
     /**
      * The model's default values for attributes.
      *
-     * @var array<string, float>
+     * @var array<string, mixed>
      */
     protected $attributes = [
         'jan' => 0.0,

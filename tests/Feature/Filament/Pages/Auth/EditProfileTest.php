@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\ApiAbility;
 use App\Filament\Pages\Auth\EditProfile;
 use Filament\Facades\Filament;
+use Illuminate\Support\Facades\DB;
 
 use function Pest\Laravel\assertDatabaseMissing;
 use function Pest\Laravel\get;

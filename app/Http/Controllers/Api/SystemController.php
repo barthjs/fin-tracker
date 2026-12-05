@@ -52,13 +52,13 @@ final class SystemController
      */
     public function webhook(Request $request): JsonResponse
     {
-        if (! config()->get('app.debug')) {
+        if (! config()->boolean('app.debug')) {
             return $this->forbiddenResponse();
         }
 
         $header = $request->header('X-Signature-256');
 
-        if (! $header || ! Str::contains($header, '=')) {
+        if ($header === null || ! Str::contains($header, '=')) {
             return $this->forbiddenResponse();
         }
 

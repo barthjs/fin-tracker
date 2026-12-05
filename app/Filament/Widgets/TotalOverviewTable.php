@@ -45,7 +45,7 @@ final class TotalOverviewTable extends TableWidget
     {
         return $table
             ->heading(null)
-            ->deferLoading()
+            ->lazyLoaded()
             ->query(function (): Builder {
                 $unionQuery = DB::table('accounts')
                     ->select([

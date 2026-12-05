@@ -124,7 +124,7 @@ final class SecurityImporter extends Importer
             ->where('user_id', auth()->id())
             ->where('name', $this->data['name'])
             ->where('type', $this->data['type'])
-            ->unless(empty($this->data['color']), function (Builder $query): void {
+            ->unless(blank($this->data['color'] ?? null), function (Builder $query): void {
                 $query->where('color', $this->data['color']);
             })
             ->first() ?? new Security([

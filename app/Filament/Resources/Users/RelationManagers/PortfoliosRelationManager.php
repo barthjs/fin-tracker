@@ -7,6 +7,7 @@ namespace App\Filament\Resources\Users\RelationManagers;
 use App\Filament\Concerns\HasResourceActions;
 use App\Filament\Resources\Portfolios\PortfolioResource;
 use App\Models\Portfolio;
+use App\Models\User;
 use BackedEnum;
 use Exception;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -48,8 +49,9 @@ final class PortfoliosRelationManager extends RelationManager
      */
     public function table(Table $table): Table
     {
-        /** @var string $userId */
-        $userId = $this->getOwnerRecord()->id ?? auth()->id();
+        /** @var User $owner */
+        $owner = $this->getOwnerRecord();
+        $userId = $owner->id;
 
         return PortfolioResource::table($table)
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->withoutGlobalScopes())

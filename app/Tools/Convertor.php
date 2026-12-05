@@ -12,7 +12,7 @@ final class Convertor
         $sanitized = preg_replace('/[^0-9,.+-]/', '', $number);
 
         $sign = 1;
-        if (empty($sanitized) || $sanitized === '-' || $sanitized === '+') {
+        if (in_array($sanitized, [null, '', '-', '+'], true)) {
             // Handle cases where the input is empty or just a sign.
             return 0.0;
         }

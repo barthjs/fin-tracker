@@ -55,7 +55,7 @@ final class TransactionController
             ])
             ->defaultSort('-date_time')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return TransactionResource::collection($transactions);
     }

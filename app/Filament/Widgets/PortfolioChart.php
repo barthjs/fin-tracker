@@ -48,7 +48,7 @@ final class PortfolioChart extends ChartWidget
 
         foreach ($portfolios as $portfolio) {
             $labels[] = $portfolio->name;
-            $series[] = (float) $portfolio->market_value;
+            $series[] = $portfolio->market_value;
             $colors[] = $portfolio->color;
         }
 

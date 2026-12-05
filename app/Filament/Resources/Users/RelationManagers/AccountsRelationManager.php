@@ -7,6 +7,7 @@ namespace App\Filament\Resources\Users\RelationManagers;
 use App\Filament\Concerns\HasResourceActions;
 use App\Filament\Resources\Accounts\AccountResource;
 use App\Models\Account;
+use App\Models\User;
 use App\Services\AccountService;
 use BackedEnum;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -46,8 +47,9 @@ final class AccountsRelationManager extends RelationManager
 
     public function table(Table $table): Table
     {
-        /** @var string $userId */
-        $userId = $this->getOwnerRecord()->id ?? auth()->id();
+        /** @var User $owner */
+        $owner = $this->getOwnerRecord();
+        $userId = $owner->id;
 
         return AccountResource::table($table)
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->withoutGlobalScopes())

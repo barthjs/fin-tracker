@@ -49,3 +49,22 @@ it('checks the budget when a transaction is created in a budgeted category', fun
 
     expect($budget->fresh()?->last_exceeded_at)->not->toBeNull();
 });
+
+it('checks the budget when a transaction moves into a budgeted category', function (): void {
+    $budget = Budget::factory()->notifying()->create([
+        'category_id' => Category::factory()->create(['group' => CategoryGroup::VarExpenses])->id,
+        'amount' => 100.0,
+    ]);
+    $service = resolve(TransactionService::class);
+    $transaction = $service->create([
+        'account_id' => Account::factory()->create()->id,
+        'category_id' => Category::factory()->create(['group' => CategoryGroup::VarExpenses])->id,
+        'type' => TransactionType::Expense,
+        'amount' => 120.0,
+        'date_time' => now(),
+    ]);
+
+    $service->update($transaction, ['category_id' => $budget->category_id]);
+
+    expect($budget->fresh()?->last_exceeded_at)->not->toBeNull();
+});

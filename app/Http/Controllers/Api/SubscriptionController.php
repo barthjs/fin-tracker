@@ -49,7 +49,7 @@ final class SubscriptionController
             ])
             ->defaultSort('next_payment_date')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return SubscriptionResource::collection($subscriptions);
     }

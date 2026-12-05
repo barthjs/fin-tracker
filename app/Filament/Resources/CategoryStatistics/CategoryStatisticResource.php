@@ -59,7 +59,7 @@ final class CategoryStatisticResource extends Resource
 
                 return $query;
             })
-            ->deferLoading()
+            ->lazyLoaded()
             ->columns(self::getTableColumns())
             ->paginated(false)
             ->defaultSort('year', 'desc')
@@ -86,7 +86,7 @@ final class CategoryStatisticResource extends Resource
                             ->pluck('year', 'year')
                             ->toArray();
 
-                        if (empty($years)) {
+                        if ($years === []) {
                             return [Date::now()->year => Date::now()->year];
                         }
 

@@ -28,7 +28,7 @@ final readonly class NotificationPayload implements Arrayable
         return [
             'title' => $this->title,
             'body' => $this->body,
-            ...($this->metadata ? ['meta' => $this->metadata] : []),
+            ...($this->metadata !== [] ? ['meta' => $this->metadata] : []),
             'timestamp' => now()->toIso8601String(),
             'version' => config('app.version'),
         ];

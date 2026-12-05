@@ -267,6 +267,8 @@ enum Country: string implements HasLabel
 
     public function getLabel(): string
     {
-        return Locale::getDisplayRegion('und-'.$this->value, app()->getLocale()) ?: $this->value;
+        $label = Locale::getDisplayRegion('und-'.$this->value, app()->getLocale());
+
+        return $label === false || $label === '' ? $this->value : $label;
     }
 }

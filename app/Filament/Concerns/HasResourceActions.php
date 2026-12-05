@@ -153,7 +153,7 @@ trait HasResourceActions
     public static function dateTimeRangeFilter(string $column = 'date_time'): Filter
     {
         return Filter::make('date_range')
-            ->schema([
+            ->form([
                 DatePicker::make('from')
                     ->label(__('table.filter.from'))
                     ->timezone(fn (): string => auth()->user()->timezone)

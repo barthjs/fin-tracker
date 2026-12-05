@@ -44,7 +44,7 @@ final class AccountController
             ])
             ->defaultSort('name')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return AccountResource::collection($accounts);
     }

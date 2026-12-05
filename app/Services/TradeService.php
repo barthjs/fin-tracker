@@ -163,7 +163,7 @@ final readonly class TradeService
      */
     private function refreshContext(array $accountIds, array $portfolioIds, array $securityIds): void
     {
-        $accountIds = array_values(array_unique(array_filter($accountIds)));
+        $accountIds = array_values(array_unique(array_filter($accountIds, filled(...))));
 
         // A fixed order of the row locks prevents opposite account changes from deadlocking each other
         sort($accountIds);
@@ -172,11 +172,11 @@ final readonly class TradeService
             ($this->recalculateAccountBalance)($id);
         }
 
-        foreach (array_unique(array_filter($portfolioIds)) as $id) {
+        foreach (array_unique(array_filter($portfolioIds, filled(...))) as $id) {
             ($this->recalculatePortfolioMarketValue)($id);
         }
 
-        foreach (array_unique(array_filter($securityIds)) as $id) {
+        foreach (array_unique(array_filter($securityIds, filled(...))) as $id) {
             ($this->recalculateSecurityQuantity)($id);
         }
     }

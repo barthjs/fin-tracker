@@ -297,7 +297,7 @@ final class SubscriptionResource extends Resource
             ->defaultSort('next_payment_date', 'asc')
             ->filters([
                 Filter::make('upcoming_payments')
-                    ->schema([
+                    ->form([
                         DatePicker::make('due_until')
                             ->label(__('subscription.fields.due_until'))
                             ->timezone(fn (): string => auth()->user()->timezone)

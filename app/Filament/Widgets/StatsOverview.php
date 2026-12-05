@@ -13,7 +13,7 @@ use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Date;
-use Number;
+use Illuminate\Support\Number;
 
 final class StatsOverview extends BaseWidget
 {

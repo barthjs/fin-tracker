@@ -33,7 +33,7 @@ final class Login extends \Filament\Auth\Pages\Login
 
     protected function getCredentialsFromFormData(#[SensitiveParameter] array $data): array
     {
-        $loginType = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $loginType = filter_var($data['login'], FILTER_VALIDATE_EMAIL) !== false ? 'email' : 'username';
 
         return [
             $loginType => $data['login'],

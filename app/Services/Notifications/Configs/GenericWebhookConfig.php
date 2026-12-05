@@ -21,7 +21,7 @@ final readonly class GenericWebhookConfig implements NotificationConfig
         return new self(
             url: isset($data['url']) && is_string($data['url']) ? $data['url'] : '',
             secret: isset($data['secret']) && is_string($data['secret']) ? $data['secret'] : null,
-            verifySsl: ! isset($data['verify_ssl']) || $data['verify_ssl'],
+            verifySsl: ! isset($data['verify_ssl']) || $data['verify_ssl'] === true,
             contentType: isset($data['content_type']) && is_string($data['content_type']) ? $data['content_type'] : 'json',
         );
     }

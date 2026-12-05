@@ -54,7 +54,7 @@ final class SecurityController
             ])
             ->defaultSort('name')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return SecurityResource::collection($securities);
     }

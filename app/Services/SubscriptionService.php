@@ -218,7 +218,9 @@ final readonly class SubscriptionService
                     'account_id' => $subscription->account_id,
                     'category_id' => $subscription->category_id,
                     'subscription_id' => $subscription->id,
-                    'notes' => $subscription->description ?: __('subscription.generated_note', ['date' => $subscription->next_payment_date->toDateString()]),
+                    'notes' => $subscription->description !== null && $subscription->description !== ''
+                        ? $subscription->description
+                        : __('subscription.generated_note', ['date' => $subscription->next_payment_date->toDateString()]),
                 ]);
 
                 $subscription->next_payment_date = $this->calculateNextDate($subscription);

@@ -48,7 +48,7 @@ final class StatisticController
             ])
             ->defaultSort('-year', 'category_id')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return StatisticResource::collection($statistics);
     }

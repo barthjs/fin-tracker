@@ -16,11 +16,11 @@ final class Disable2FACommand extends Command
     public function handle(): int
     {
         $emailOrUsername = $this->argument('emailOrUsername');
-        if (empty($emailOrUsername)) {
+        if (! is_string($emailOrUsername) || $emailOrUsername === '') {
             $emailOrUsername = $this->ask('Enter email or username to reset password');
         }
 
-        if (filter_var($emailOrUsername, FILTER_VALIDATE_EMAIL)) {
+        if (filter_var($emailOrUsername, FILTER_VALIDATE_EMAIL) !== false) {
             $user = User::query()->where('email', '=', $emailOrUsername)->first();
         } else {
             $user = User::query()->where('username', '=', $emailOrUsername)->first();

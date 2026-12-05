@@ -42,7 +42,7 @@ final class PortfolioController
             ])
             ->defaultSort('name')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return PortfolioResource::collection($portfolios);
     }

@@ -11,6 +11,7 @@ use App\Models\Security;
 use App\Models\Trade;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
+use stdClass;
 
 final readonly class SecurityService
 {
@@ -37,10 +38,8 @@ final readonly class SecurityService
                     ->pluck('portfolio_id')
                     ->toArray();
 
-                if (! empty($portfolios)) {
-                    foreach ($portfolios as $portfolio) {
-                        ($this->recalculatePortfolioMarketValue)($portfolio);
-                    }
+                foreach ($portfolios as $portfolio) {
+                    ($this->recalculatePortfolioMarketValue)($portfolio);
                 }
             }
 
@@ -57,7 +56,7 @@ final readonly class SecurityService
      */
     public function getChartAllocation(Builder $query, string $column, string $enum): array
     {
-        /** @var list<object{value: string|null, total: string}> $rows */
+        /** @var list<stdClass&object{value: string|null, total: string}> $rows */
         $rows = $query->toBase()
             ->select($column.' as value')
             ->selectRaw('SUM(market_value) as total')

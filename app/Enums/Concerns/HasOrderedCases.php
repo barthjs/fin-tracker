@@ -24,7 +24,7 @@ trait HasOrderedCases
     {
         $positions = [];
         foreach (self::cases() as $position => $case) {
-            $positions[(string) $case->value] = $position;
+            $positions[$case->value] = $position;
         }
 
         return EnumQueryOrder::apply($query, $column, $positions, $direction);

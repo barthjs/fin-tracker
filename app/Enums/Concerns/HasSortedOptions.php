@@ -43,7 +43,7 @@ trait HasSortedOptions
         $search = mb_strtolower(mb_trim($search));
 
         foreach (self::cases() as $case) {
-            if (mb_strtolower((string) $case->value) === $search || mb_strtolower($case->getLabel()) === $search) {
+            if (mb_strtolower($case->value) === $search || mb_strtolower($case->getLabel()) === $search) {
                 return $case;
             }
         }

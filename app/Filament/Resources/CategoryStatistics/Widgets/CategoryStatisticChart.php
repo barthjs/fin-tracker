@@ -42,7 +42,7 @@ final class CategoryStatisticChart extends ChartWidget
             $type = $record->category->type->value;
 
             foreach (CategoryStatistic::MONTHS as $month) {
-                $value = (float) $record->$month;
+                $value = $record->$month;
 
                 if ($type === TransactionType::Expense->value) {
                     $sums[TransactionType::Expense->value][$month] -= $value;

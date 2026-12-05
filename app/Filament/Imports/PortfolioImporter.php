@@ -50,7 +50,7 @@ final class PortfolioImporter extends Importer
             ->where('user_id', auth()->id())
             ->where('name', $this->data['name'])
             ->where('currency', $this->data['currency'])
-            ->unless(empty($this->data['color']), function (Builder $query): void {
+            ->unless(blank($this->data['color'] ?? null), function (Builder $query): void {
                 $query->where('color', $this->data['color']);
             })
             ->first() ?? new Portfolio([

@@ -60,7 +60,7 @@ final class TradeController
             ])
             ->defaultSort('-date_time')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return TradeResource::collection($trades);
     }

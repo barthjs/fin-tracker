@@ -35,7 +35,7 @@ final class AppPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        if (config('app.allow_registration')) {
+        if (config()->boolean('app.allow_registration')) {
             $panel->registration(Register::class);
         }
 
@@ -62,7 +62,7 @@ final class AppPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->unsavedChangesAlerts(app()->isProduction())
             ->databaseNotifications()
-            ->databaseNotificationsPolling('30s')
+            ->databaseNotificationsPollingInterval('30s')
             ->globalSearchKeyBindings(['ctrl+k', 'command+k'])
             ->globalSearchFieldSuffix(fn (): ?string => match (Platform::detect()) {
                 // @codeCoverageIgnoreStart

@@ -20,7 +20,7 @@ final class OidcProvider extends AbstractProvider implements ProviderInterface
 
     public const string IDENTIFIER = 'OIDC';
 
-    /** @var array<string> */
+    /** @var array<mixed> */
     protected $scopes = ['openid', 'profile', 'email'];
 
     protected $scopeSeparator = ' ';
@@ -77,7 +77,7 @@ final class OidcProvider extends AbstractProvider implements ProviderInterface
     /**
      * {@inheritdoc}
      *
-     * @param  array<string, mixed>  $user
+     * @param  array<mixed>  $user
      */
     protected function mapUserToObject(array $user): User
     {

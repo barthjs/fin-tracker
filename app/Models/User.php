@@ -79,7 +79,7 @@ final class User extends Authenticatable implements FilamentUser, HasAppAuthenti
     /**
      * The model's default values for attributes.
      *
-     * @var array<string, string|bool>
+     * @var array<string, mixed>
      */
     protected $attributes = [
         'is_active' => true,
@@ -179,7 +179,7 @@ final class User extends Authenticatable implements FilamentUser, HasAppAuthenti
 
     public function getFilamentAvatarUrl(): ?string
     {
-        return $this->avatar ? Storage::url($this->avatar) : null;
+        return $this->avatar !== null && $this->avatar !== '' ? Storage::url($this->avatar) : null;
     }
 
     public function setLocale(string $locale): void

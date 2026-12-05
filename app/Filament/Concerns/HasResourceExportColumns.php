@@ -21,7 +21,11 @@ trait HasResourceExportColumns
     public static function numericColumn(string $name, ?int $places = 2): ExportColumn
     {
         return ExportColumn::make($name)
-            ->formatStateUsing(fn (float $state): ?string => Number::format($state, $places) ?: null);
+            ->formatStateUsing(function (float $state) use ($places): ?string {
+                $formatted = Number::format($state, $places);
+
+                return $formatted === false ? null : $formatted;
+            });
     }
 
     public static function currencyColumn(?string $name = 'currency'): ExportColumn

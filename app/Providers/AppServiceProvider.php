@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Filament\Concerns\HasResourceActions;
-use App\Jobs\ExportCompletionWithLocale;
+use App\Jobs\CompleteExportWithLocale;
 use App\Jobs\ExportCsvWithLocale;
 use App\Jobs\ImportCsvWithLocale;
 use App\Models\PersonalAccessToken;
@@ -17,7 +17,7 @@ use Carbon\CarbonImmutable;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
-use Filament\Actions\Exports\Jobs\ExportCompletion;
+use Filament\Actions\Exports\Jobs\CompleteExport;
 use Filament\Actions\Exports\Jobs\ExportCsv as BaseExportCsv;
 use Filament\Actions\Imports\Jobs\ImportCsv as BaseImportCsv;
 use Filament\Facades\Filament;
@@ -50,7 +50,7 @@ final class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(BaseImportCsv::class, ImportCsvWithLocale::class);
         $this->app->bind(BaseExportCsv::class, ExportCsvWithLocale::class);
-        $this->app->bind(ExportCompletion::class, ExportCompletionWithLocale::class);
+        $this->app->bind(CompleteExport::class, CompleteExportWithLocale::class);
     }
 
     /**

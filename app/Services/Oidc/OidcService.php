@@ -91,7 +91,7 @@ final readonly class OidcService
 
     private function downloadAvatar(?string $avatarUrl): ?string
     {
-        if ($avatarUrl === null || ! filter_var($avatarUrl, FILTER_VALIDATE_URL)) {
+        if ($avatarUrl === null || filter_var($avatarUrl, FILTER_VALIDATE_URL) === false) {
             return null;
         }
 
@@ -123,7 +123,15 @@ final readonly class OidcService
                 return null;
             }
 
-            $extension = $file->extension() ?: 'jpg';
+            $extension = $file->extension();
+            // The image rule above only passes files whose type has an extension
+            // @codeCoverageIgnoreStart
+            if ($extension === '') {
+                $extension = 'jpg';
+            }
+
+            // @codeCoverageIgnoreEnd
+
             $filename = Str::ulid().'.'.$extension;
             $path = 'users/avatars/'.$filename;
 
@@ -189,7 +197,7 @@ final readonly class OidcService
             ?? Str::before($socialiteUser->getEmail() ?? '', '@');
 
         $base = Str::slug($base, '.');
-        if (empty($base)) {
+        if ($base === '') {
             $base = 'user';
         }
 

@@ -34,7 +34,7 @@ final readonly class TransactionService
             $accountIds = array_filter([
                 $transaction->account_id,
                 $transaction->transfer_account_id,
-            ]);
+            ], filled(...));
 
             $this->updateAccountBalances($accountIds);
             $this->statisticService->updateCategoryStatistics($transaction->category_id, $transaction->date_time);
@@ -81,7 +81,7 @@ final readonly class TransactionService
                     $transaction->account_id,
                     $oldTransferAccountId,
                     $transaction->transfer_account_id,
-                ]);
+                ], filled(...));
                 $this->updateAccountBalances(array_unique($accountIds));
             }
 
@@ -96,7 +96,7 @@ final readonly class TransactionService
                 $this->checkBudgets(array_filter([
                     $oldType === TransactionType::Expense ? $oldCategoryId : null,
                     $transaction->type === TransactionType::Expense ? $transaction->category_id : null,
-                ]));
+                ], filled(...)));
             }
 
             return $transaction;
@@ -115,7 +115,7 @@ final readonly class TransactionService
             $accountIds = array_filter([
                 $transaction->account_id,
                 $transaction->transfer_account_id,
-            ]);
+            ], filled(...));
 
             $transaction->delete();
 
@@ -179,7 +179,7 @@ final readonly class TransactionService
                 ->whereIn('id', $transactions->pluck('id')->toArray())
                 ->delete();
 
-            $this->updateAccountBalances(array_unique(array_filter($accountIds)));
+            $this->updateAccountBalances(array_unique(array_filter($accountIds, filled(...))));
 
             foreach ($categoryDates as $cat) {
                 $this->statisticService->updateCategoryStatistics($cat['id'], $cat['date']);

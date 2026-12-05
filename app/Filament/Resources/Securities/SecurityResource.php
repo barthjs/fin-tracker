@@ -39,7 +39,7 @@ use Filament\Tables\Grouping\Group;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
-use Number;
+use Illuminate\Support\Number;
 
 final class SecurityResource extends Resource
 {
@@ -204,7 +204,11 @@ final class SecurityResource extends Resource
 
                         self::numericEntry('ter')
                             ->label(__('security.fields.ter'))
-                            ->formatStateUsing(fn (float $state): string => Number::percentage($state, 2, 3, auth()->user()->locale) ?: '')
+                            ->formatStateUsing(function (float $state): string {
+                                $formatted = Number::percentage($state, 2, 3, auth()->user()->locale);
+
+                                return $formatted === false ? '' : $formatted;
+                            })
                             ->placeholder('-'),
                     ])
                     ->columns([
@@ -277,7 +281,7 @@ final class SecurityResource extends Resource
             ->pluralModelLabel(__('security.plural_label'))
             ->modifyQueryUsing(function (Builder $query, Table $table): Builder {
                 // The inactive filter replaces the default of showing active securities only
-                if ($table->getFilter('inactive')?->getState()['isActive'] ?? false) {
+                if (($table->getFilter('inactive')?->getState()['isActive'] ?? false) === true) {
                     return $query;
                 }
 
@@ -373,10 +377,14 @@ final class SecurityResource extends Resource
 
                         $quantity = $buys - $sells;
 
-                        return Number::format($quantity, 2, locale: auth()->user()->locale) ?: null;
+                        $formatted = Number::format($quantity, 2, locale: auth()->user()->locale);
+
+                        return $formatted === false ? null : $formatted;
                     }
 
-                    return Number::format($state, 2, locale: auth()->user()->locale) ?: null;
+                    $formatted = Number::format($state, 2, locale: auth()->user()->locale);
+
+                    return $formatted === false ? null : $formatted;
                 }),
 
             self::numericColumn('price')

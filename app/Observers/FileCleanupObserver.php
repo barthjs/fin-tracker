@@ -26,7 +26,7 @@ final class FileCleanupObserver
             $oldPath = $model->getOriginal($field);
             /** @var string|null $newPath */
             $newPath = $model->getAttribute($field);
-            if (! $oldPath) {
+            if ($oldPath === null || $oldPath === '') {
                 continue;
             }
 
@@ -59,7 +59,7 @@ final class FileCleanupObserver
             /** @var string|null $path */
             $path = $model->getAttribute($field);
 
-            if ($path) {
+            if ($path !== null && $path !== '') {
                 $this->deleteFile($disk, $path);
             }
         }

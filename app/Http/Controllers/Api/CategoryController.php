@@ -41,7 +41,7 @@ final class CategoryController
             ])
             ->defaultSort('name')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return CategoryResource::collection($categories);
     }

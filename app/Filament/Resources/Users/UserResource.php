@@ -241,15 +241,9 @@ final class UserResource extends Resource
             ->recordActions(self::getActions());
     }
 
-    /**
-     * @return Builder<User>
-     */
     public static function getEloquentQuery(): Builder
     {
-        /** @var Builder<User> $query */
-        $query = parent::getEloquentQuery();
-
-        return $query->with(['providers']);
+        return parent::getEloquentQuery()->with(['providers']);
     }
 
     /**

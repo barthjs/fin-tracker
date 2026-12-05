@@ -64,7 +64,7 @@ final class CategoryImporter extends Importer
             ->where('user_id', auth()->user()->id)
             ->where('name', $this->data['name'])
             ->where('group', $this->data['group'])
-            ->unless(empty($this->data['color']), function (Builder $query): void {
+            ->unless(blank($this->data['color'] ?? null), function (Builder $query): void {
                 $query->where('color', $this->data['color']);
             })->first() ?? new Category([
                 'name' => $this->data['name'],

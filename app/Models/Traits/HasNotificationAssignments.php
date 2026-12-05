@@ -10,7 +10,7 @@ use App\Models\NotificationTarget;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Str;
+use Illuminate\Support\Str;
 
 /**
  * @mixin Model

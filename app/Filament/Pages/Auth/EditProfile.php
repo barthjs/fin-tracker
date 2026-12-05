@@ -37,6 +37,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Jenssegers\Agent\Agent;
 use Laravel\Sanctum\PersonalAccessToken;
+use stdClass;
 
 final class EditProfile extends \Filament\Auth\Pages\EditProfile
 {
@@ -140,7 +141,7 @@ final class EditProfile extends \Filament\Auth\Pages\EditProfile
                     ->label(__('profile.api_tokens.token_value'))
                     ->helperText(__('profile.api_tokens.token_warning'))
                     ->visible(fn (): bool => filled($this->newApiToken))
-                    ->readonly()
+                    ->readOnly()
                     ->copyable(),
 
                 TextInput::make('name')
@@ -204,7 +205,7 @@ final class EditProfile extends \Filament\Auth\Pages\EditProfile
                                         ->label(__('profile.api_tokens.write'))
                                         ->live()
                                         ->afterStateUpdated(function (mixed $state, Set $set) use ($readKey): void {
-                                            if ($state) {
+                                            if ($state === true) {
                                                 $set('abilities.'.$readKey, true);
                                             }
                                         }),
@@ -282,7 +283,7 @@ final class EditProfile extends \Filament\Auth\Pages\EditProfile
             ->schema($form)
             ->action(function (array $data): void {
                 $user = auth()->user();
-                if ($user->password) {
+                if ($user->password !== null) {
                     /** @var string $password */
                     $password = $data['currentPassword'];
                     if (! Hash::check($password, $user->password)) {
@@ -455,7 +456,7 @@ final class EditProfile extends \Filament\Auth\Pages\EditProfile
 
     private function loadSessions(): void
     {
-        /** @var Collection<int, object{ id: string, user_agent: string|null, ip_address: string|null, last_activity: int }> $sessions */
+        /** @var Collection<int, stdClass&object{ id: string, user_agent: string|null, ip_address: string|null, last_activity: int }> $sessions */
         $sessions = DB::table(config()->string('session.table'))
             ->where('user_id', '=', auth()->user()->id)
             ->latest('last_activity')

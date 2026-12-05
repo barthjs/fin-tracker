@@ -43,7 +43,7 @@ final class BudgetController
             ])
             ->defaultSort('-starts_at')
             ->paginate()
-            ->appends((array) $request->query());
+            ->appends($request->query());
 
         return BudgetResource::collection($budgets);
     }
