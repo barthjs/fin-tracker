@@ -254,8 +254,8 @@ See the [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to set up a develo
 
 ## API Reference
 
-Fin-Tracker includes a RESTful API. The API is documented using the OpenAPI standard and is accessible directly within
-your installation:
+Fin-Tracker includes a RESTful API under `/api/v1`. The API is documented using the OpenAPI standard
+and is accessible directly within your installation:
 
 - **Interactive Documentation**: `https://your-domain.com/docs/api`
 - **OpenAPI Specification**: `https://your-domain.com/docs/api.json`
