@@ -49,10 +49,6 @@ final class DatabaseSeeder extends Seeder
             'is_verified' => true,
             'is_admin' => false,
         ]) |> $this->generateDefaults(...);
-
-        $this->call([
-            DemoSeeder::class,
-        ]);
     }
 
     private function generateDefaults(User $user): void

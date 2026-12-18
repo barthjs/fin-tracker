@@ -17,7 +17,7 @@ final class Disable2FACommand extends Command
     {
         $emailOrUsername = $this->argument('emailOrUsername');
         if (! is_string($emailOrUsername) || $emailOrUsername === '') {
-            $emailOrUsername = $this->ask('Enter email or username to reset password');
+            $emailOrUsername = $this->ask('Enter email or username to disable 2FA');
         }
 
         if (filter_var($emailOrUsername, FILTER_VALIDATE_EMAIL) !== false) {

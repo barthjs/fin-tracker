@@ -28,13 +28,14 @@ final class DemoSeeder extends Seeder
      */
     public function run(): void
     {
-        if (App::isLocal()) {
-            $users = User::all();
-            foreach ($users as $user) {
-                $this->createTransactions($user);
-                $this->createBudgets($user);
-                $this->createTrades($user);
-            }
+        if (! App::isLocal()) {
+            return;
+        }
+
+        foreach (User::factory()->count(2)->create() as $user) {
+            $this->createTransactions($user);
+            $this->createBudgets($user);
+            $this->createTrades($user);
         }
     }
 

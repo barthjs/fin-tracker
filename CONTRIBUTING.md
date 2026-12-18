@@ -59,6 +59,12 @@ Default demo user credentials:
 - Username: `user`
 - Password: `user`
 
+Create two more users with demo data, whose password is `password`:
+
+```shell
+php artisan db:seed --class=DemoSeeder
+```
+
 Common container commands:
 
 ```shell

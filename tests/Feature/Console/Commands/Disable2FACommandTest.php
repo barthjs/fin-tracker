@@ -34,7 +34,7 @@ it('disables 2FA via username', function (): void {
 
 it('asks for the email or username when not provided', function (): void {
     artisan(Disable2FACommand::class)
-        ->expectsQuestion('Enter email or username to reset password', $this->user->email)
+        ->expectsQuestion('Enter email or username to disable 2FA', $this->user->email)
         ->expectsConfirmation('Disabling 2FA for user '.$this->user->username, 'yes')
         ->assertSuccessful();
 
