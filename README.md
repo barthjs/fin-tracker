@@ -216,11 +216,11 @@ docker compose exec fin-tracker php artisan disable-2fa
 
 ![](resources/screenshots/transactions.png)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>  
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ![](resources/screenshots/statistics.png)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>  
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ![](resources/screenshots/accounts.png)
 

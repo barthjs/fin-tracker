@@ -59,7 +59,7 @@
     "scripts": {
         "setup:dev": [
             "composer install",
-            "npm install --ignore-scripts",
+            "npm ci",
             "npm run build",
             "@publish:assets",
             "@php -r \"file_exists('.env') || copy('.env.development', '.env');\"",
@@ -74,7 +74,7 @@
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
-            "@php artisan livewire:publish --assets",
+            "@publish:assets",
             "@php artisan filament:upgrade",
             "@php artisan clear",
             "@update:requirements"

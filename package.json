@@ -7,7 +7,8 @@
         "dev": "vite",
         "lint": "prettier --write resources/ vite.config.ts",
         "test:lint": "prettier --check resources/ vite.config.ts",
-        "test:types": "tsc && tsc -p tsconfig.node.json && tsc -p tsconfig.worker.json"
+        "test:types": "tsc && tsc -p tsconfig.node.json && tsc -p tsconfig.worker.json",
+        "update": "ncu -u && npm update --min-release-age=1"
     },
     "dependencies": {
         "@fontsource/poppins": "^5.3.0",
