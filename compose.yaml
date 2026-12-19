@@ -1,6 +1,6 @@
 services:
   fin-tracker:
-    image: barthjs/fin-tracker:latest
+    image: barthjs/fin-tracker:1
     container_name: fin-tracker
     restart: unless-stopped
     stop_grace_period: 90s

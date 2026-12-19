@@ -130,7 +130,7 @@ Notes:
 
   Parallel runs additionally create one database per process.
 - Always run `composer test` locally before opening a PR. This executes all phases defined in
-  [composer.json](composer.json). The same checks run in CI for pull requests against `main`.
+  [composer.json](composer.json). The same checks run in CI for every pull request.
 - Static analysis uses PHPStan at the highest level with the project rules in [phpstan.neon](phpstan.neon)
   and the TypeScript compiler. You can run just this phase via `composer test:types`.
 

@@ -2,12 +2,13 @@ name: Tests
 
 on:
   pull_request:
-    branches:
-      - main
 
   workflow_call:
 
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -54,6 +55,9 @@ jobs:
 
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader --no-scripts --no-progress
+
+      - name: Run Composer scripts
+        run: composer run-script post-autoload-dump
 
       - name: Install NPM dependencies
         run: npm ci
