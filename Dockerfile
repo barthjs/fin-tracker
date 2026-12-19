@@ -1,14 +1,13 @@
-# syntax=docker/dockerfile:1.7-labs
 FROM php:8.5-fpm-alpine AS base
 WORKDIR /app
 
 ENV APP_USER=application \
     PUID=1000 \
     PGID=1000 \
-    S6_OVERLAY_VERSION=3.2.3.0 \
+    S6_OVERLAY_VERSION=3.2.3.2 \
     S6_VERBOSITY=1
 
-COPY --from=mlocati/php-extension-installer:latest /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=ghcr.io/mlocati/install-php-extensions /usr/bin/install-php-extensions /usr/local/bin/
 RUN set -eux \
     && addgroup -g ${PGID} ${APP_USER} \
     && adduser -D -u ${PUID} -G ${APP_USER} -h /home/${APP_USER} -s /bin/sh ${APP_USER} \
@@ -39,16 +38,20 @@ FROM base AS dev
 
 ENV PHP_IDE_CONFIG="serverName=fin-tracker"
 
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-COPY --from=mlocati/php-extension-installer:latest /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=ghcr.io/mlocati/install-php-extensions /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=node:26-alpine /usr/local/bin/node /usr/local/bin/
+COPY --from=node:26-alpine /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN set -eux \
+    && ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
     && usermod -s /bin/zsh ${APP_USER} \
     && apk add --no-cache \
     bash \
     curl \
     git \
-    nodejs \
-    npm \
+    libatomic \
+    libstdc++ \
     zsh \
     zsh-vcs \
     && install-php-extensions \
@@ -69,14 +72,14 @@ ENTRYPOINT ["/init"]
 
 FROM base AS composer-builder
 
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.* ./
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts --no-progress
 
-FROM node:24-alpine AS node-builder
+FROM node:26-alpine AS node-builder
 WORKDIR /app
 
-COPY package*.json ./
+COPY package*.json .npmrc ./
 RUN npm ci --omit=dev
 
 COPY --from=composer-builder /app/vendor ./vendor
@@ -90,7 +93,7 @@ RUN npm run build
 
 FROM base AS prod
 
-ARG VERSION=latest
+ARG VERSION=dev
 ENV APP_VERSION=${VERSION}
 
 RUN mv $PHP_INI_DIR/php.ini-production $PHP_INI_DIR/php.ini
@@ -115,6 +118,9 @@ COPY --parents \
     ./
 COPY --from=composer-builder /app/vendor ./vendor
 COPY --from=node-builder /app/public ./public
+
+RUN --mount=type=bind,from=composer:2,source=/usr/bin/composer,target=/usr/bin/composer \
+    composer dump-autoload --no-dev --no-interaction --optimize
 
 RUN php artisan storage:link
 

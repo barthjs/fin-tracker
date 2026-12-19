@@ -17,6 +17,8 @@ services:
     image: postgres:18-alpine
     container_name: fin-tracker-db
     working_dir: /pgsqldump
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - ./database:/pgsqldump
       - db_data:/var/lib/postgresql

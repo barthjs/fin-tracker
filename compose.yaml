@@ -3,6 +3,7 @@ services:
     image: barthjs/fin-tracker:latest
     container_name: fin-tracker
     restart: unless-stopped
+    stop_grace_period: 90s
     security_opt:
       - no-new-privileges:true
     depends_on:
