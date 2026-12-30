@@ -14,20 +14,20 @@
         "update": "ncu -u && npm update --min-release-age=1"
     },
     "dependencies": {
-        "@fontsource/poppins": "^5.3.0",
+        "@fontsource/poppins": "^6.0.0",
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
         "laravel-vite-plugin": "^3.2",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.4.1"
+        "vite": "^8.4.6"
     },
     "devDependencies": {
         "@prettier/plugin-php": "^0.25.0",
         "@types/node": "^26.6.12",
         "npm-check-updates": "^23.1.1",
-        "prettier": "^3.10.2",
+        "prettier": "^3.10.3",
         "prettier-plugin-blade": "^3.3.3",
         "prettier-plugin-tailwindcss": "^0.8.1",
-        "typescript": "^7.0.2"
+        "typescript": "^7.1.2"
     }
 }
